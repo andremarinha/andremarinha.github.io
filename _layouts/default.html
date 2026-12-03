@@ -18,8 +18,8 @@
 
   <body>
     <div class="wrapper">
-      <header>
-        <h1 class="site-title"><a href="https://andremarinha.github.io/"><b>André Marinha</b></a></h1>
+      <header class="profile-sidebar">
+        <h1 class="site-title"><a href="{{ '/' | relative_url }}" data-panel-link><b>André Marinha</b></a></h1>
         
 
         <div class="sidebar-profile-pic">
@@ -50,17 +50,107 @@
         <p></p>
       </header>
       <nav class="site-navigation" aria-label="Main navigation">
-        <a href="{{ '/research.html' | relative_url }}">Research</a>
-        <a href="{{ '/teaching.html' | relative_url }}">Teaching</a>
-        <a href="{{ '/cv/Marinha_Jul25.pdf' | relative_url }}">CV</a>
+        <a href="{{ '/' | relative_url }}" data-panel-link{% if page.url == '/' or page.url == '/index.html' %} aria-current="page"{% endif %}>About me</a>
+        <a href="{{ '/research.html' | relative_url }}" data-panel-link{% if page.url == '/research.html' %} aria-current="page"{% endif %}>Research</a>
+        <a href="{{ '/teaching.html' | relative_url }}" data-panel-link{% if page.url == '/teaching.html' %} aria-current="page"{% endif %}>Teaching</a>
+        <a href="{{ '/cv.html' | relative_url }}" data-panel-link{% if page.url == '/cv.html' %} aria-current="page"{% endif %}>CV</a>
       </nav>
-      <section>
-      {{ content }}
+      <section class="main-content" id="main-content" role="main" tabindex="-1">
+        {{ content }}
       </section>
       
       <footer>
       </footer>
     </div>
     <script src="{{ "/assets/js/scale.fix.js" | relative_url }}"></script>
+    <script>
+      (() => {
+        const panel = document.getElementById('main-content');
+        if (!panel || !window.fetch || !window.history.pushState || !window.AbortController) return;
+
+        let pending = null;
+        let renderedUrl = new URL(window.location.href);
+        const links = Array.from(document.querySelectorAll('[data-panel-link]'));
+        const pagePath = url => url.pathname.replace(/\/index\.html$/, '/');
+        const samePage = (a, b) => pagePath(a) === pagePath(b) && a.search === b.search;
+
+        function markCurrent(url) {
+          links.forEach(link => {
+            if (samePage(new URL(link.href), url)) link.setAttribute('aria-current', 'page');
+            else link.removeAttribute('aria-current');
+          });
+        }
+
+        function positionContent(url, focus) {
+          if (focus) panel.focus({ preventScroll: true });
+          if (url.hash) {
+            try {
+              const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+              if (target) { target.scrollIntoView(); return; }
+            } catch (_) { /* Invalid fragment: use the default position. */ }
+          }
+          if (window.matchMedia('(max-width: 960px)').matches) panel.scrollIntoView({ block: 'start' });
+          else window.scrollTo(0, 0);
+        }
+
+        async function navigate(url, push = true) {
+          if (pending) pending.abort();
+          if (samePage(url, renderedUrl)) {
+            pending = null;
+            panel.removeAttribute('aria-busy');
+            if (push && url.href !== window.location.href) history.pushState(null, '', url.href);
+            renderedUrl = url;
+            markCurrent(url);
+            positionContent(url, push);
+            return;
+          }
+          const controller = new AbortController();
+          pending = controller;
+          panel.setAttribute('aria-busy', 'true');
+          try {
+            const response = await fetch(url.href, { signal: controller.signal, credentials: 'same-origin' });
+            if (!response.ok) throw new Error('Unable to load page');
+            const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+            const next = doc.querySelector('#main-content');
+            if (!next) throw new Error('Page does not use this layout');
+            if (controller.signal.aborted) return;
+            if (push) history.pushState(null, '', url.href);
+            panel.replaceChildren(...Array.from(next.childNodes));
+            document.title = doc.title;
+            const canonical = document.querySelector('link[rel="canonical"]');
+            const nextCanonical = doc.querySelector('link[rel="canonical"]');
+            if (canonical && nextCanonical) canonical.href = nextCanonical.href;
+            renderedUrl = url;
+            markCurrent(url);
+            panel.classList.remove('panel-enter');
+            void panel.offsetWidth;
+            panel.classList.add('panel-enter');
+            positionContent(url, push);
+          } catch (error) {
+            if (error.name !== 'AbortError' && !controller.signal.aborted) {
+              if (push) window.location.assign(url.href);
+              else window.location.reload();
+            }
+          } finally {
+            if (pending === controller) {
+              pending = null;
+              panel.removeAttribute('aria-busy');
+            }
+          }
+        }
+
+        document.addEventListener('click', event => {
+          if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          const link = event.target.closest('a[data-panel-link]');
+          if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+          const url = new URL(link.href, window.location.href);
+          if (url.origin !== window.location.origin) return;
+          event.preventDefault();
+          navigate(url);
+        });
+        window.addEventListener('popstate', () => navigate(new URL(window.location.href), false));
+        markCurrent(renderedUrl);
+      })();
+    </script>
   </body>
 </html>
