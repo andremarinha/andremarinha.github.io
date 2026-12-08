@@ -367,6 +367,11 @@ details:not([open]) {
 }
 
 
+
+/* The Minimal theme gives every <section> a fixed width, a right float and 50px of bottom padding.
+   Content sections here are full-width blocks instead. */
+.main-content section { float: none; width: auto; padding-bottom: 0; }
+
 /* =====================================================================
    CENTRE-COLUMN COMPONENTS
    Layout ideas adapted from Scott Oatley's site (numbered blocks, theme
@@ -396,9 +401,11 @@ details:not([open]) {
 .intro h2 { margin: 0 0 10px; }
 .intro h2 em { font-weight: 300; }
 .intro .statement { font-size: 16px; line-height: 1.55; margin: 0 0 18px; }
-/* Five small maps of mainland Portugal, side by side */
-.pt-maps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin: 4px 0 6px; }
-.pt-map { margin: 0; display: flex; flex-direction: column; }
+/* Five small maps of mainland Portugal, side by side.
+   Each map uses three shared rows (title, map, legend), so the maps line up even when a title wraps. */
+.pt-maps { display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: auto auto auto; column-gap: 14px; margin: 4px 0 6px; }
+.pt-map { margin: 0; display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+.pt-map > .meta { align-self: end; }
 .pt-map .meta { font-size: 10px; }
 .pt-map svg { width: 72%; height: auto; display: block; margin: 6px 0 8px; }
 .pt-map use { stroke: #f2eae7; stroke-width: .5; stroke-linejoin: round; transition: opacity .2s; }
@@ -475,7 +482,8 @@ details:not([open]) {
 .group h3.sub { margin: 16px 0 0; }
 
 @media screen and (max-width: 720px) {
-  .pt-maps { grid-template-columns: repeat(3, 1fr); gap: 16px 12px; }
+  .pt-maps { grid-template-columns: repeat(3, 1fr); grid-template-rows: none; gap: 16px 12px; }
+  .pt-map { grid-row: auto; grid-template-rows: auto auto auto; }
   .now { grid-template-columns: 1fr; }
   .now > div { padding-right: 0; }
   .now > div + div { border-left: 0; border-top: 1px solid var(--hair); padding-left: 0; }

@@ -86,6 +86,11 @@ title: Research
 
 <section class="group" id="projects">
   <h2>Projects</h2>
+  <div class="entry"><div class="year meta">2026–</div><div>
+    <h3>LINKS – Building Strong Constituency Links? The Effect of Constituency Service on Citizens’ Political Trust and Attitudes towards Democracy and on MPs’ Political Careers in Africa</h3>
+    <p class="venue">Member of research team · PI Edalina Sanches · Institute of Social Sciences, University of Lisbon · funded by FCT</p>
+    <div class="chips"><a href="https://www.ics.ulisboa.pt/en/projeto/building-strong-constituency-links-effect-constituency-service-citizens-political-trust-and">Project website</a></div>
+  </div></div>
   <div class="entry"><div class="year meta">2021–2024</div><div>
     <h3>HOME – How Members of Parliament in Africa Represent Their Constituencies</h3>
     <p class="venue">Research team member · PI Edalina Sanches · Institute of Social Sciences, University of Lisbon · funded by FCT</p>
