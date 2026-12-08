@@ -396,12 +396,16 @@ details:not([open]) {
 }
 
 /* Opening statement and figure */
-.intro h2 { margin: 0 0 12px; line-height: 1.15; }  /* top aligned with the name and the menu */
+.intro h2 { margin: 0 0 12px; line-height: 1.15; }
 .drawing { margin: 10px 0 34px; }
-.intro h2.q2 { margin-top: 0; }
+.main-content section.intro { margin-top: 34px; padding-top: 28px; border-top: 1px solid var(--hair); scroll-margin-top: 20px; }
+.about a.ref { text-decoration: underline; text-decoration-color: #b9aaa3; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-color .15s; }
+.about a.ref:hover { text-decoration-color: var(--rule); }
+.intro:target h2 { animation: rs-flash 1.6s ease-out; }
+html { scroll-behavior: smooth; }
 .drawing img { display: block; width: 78%; max-width: 460px; height: auto; margin: 0 auto; }
 .drawing figcaption { text-align: center; margin-top: 6px; }
-.main-content section.about { margin: 0 0 34px; padding-bottom: 26px; border-bottom: 1px solid var(--hair); }
+.main-content section.about { margin: 0 0 30px; }
 .about .welcome { margin: 0 0 12px; line-height: 1.2; }  /* top aligned with the name and the menu */
 .about .statement { font-size: 17px; line-height: 1.55; margin: 0; color: var(--ink); }
 .intro h2 em { font-weight: 300; }
