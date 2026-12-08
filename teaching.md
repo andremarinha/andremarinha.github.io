@@ -1,18 +1,34 @@
 ---
 layout: default
+title: Teaching
 ---
 
-# Teaching
+<h1>Teaching</h1>
 
-| Course | Program | Institution | Semester |
-|---|---|---|---|
-| **Research Methods and Techniques** | BA in Political Science and International Relations | School of Social Sciences and Humanities, NOVA University of Lisbon | Fall 2022 |
+<section class="group" id="courses">
+  <h2>Courses</h2>
+  <div class="entry"><div class="year meta">2022/23</div><div>
+    <h3>Research Methods and Techniques</h3>
+    <p class="venue">Invited Teaching Assistant · BA in Political Science and International Relations · NOVA University of Lisbon</p>
+  </div></div>
+</section>
 
-## Guest Lectures
-
-| Title | Program | Institution | Invited by | Date |
-|---|---|---|---|---|
-| Class, Culture, and Politics | BSc in Politics & International Relations | Forward College | António Dias | Mar. 2026 |
-| Social and Political Cleavages | Comparative Political Systems | ISCTE - Sintra | Hugo Ferrinho Lopes | Mar. 2026 |
-| Social Movements and Collective Action | BA in Political Science and International Relations | School of Social Sciences and Humanities, NOVA University of Lisbon | João Gaio e Silva | Apr. 2025 |
-| International Institutions and Organizations | BA in Political Science and International Relations | School of Social Sciences and Humanities, NOVA University of Lisbon | Bruno Rocha | Apr. 2021 |
+<section class="group" id="guest-lectures">
+  <h2>Guest lectures</h2>
+  <div class="entry"><div class="year meta">Mar 2026</div><div>
+    <h3>Class, Culture, and Politics</h3>
+    <p class="venue">Introduction to Political Science · BSc in Politics &amp; International Relations · Forward College · invited by António Dias</p>
+  </div></div>
+  <div class="entry"><div class="year meta">Mar 2026</div><div>
+    <h3>Social and Political Cleavages</h3>
+    <p class="venue">Comparative Political Systems · BA in Politics, Economics and Society · Iscte – University Institute of Lisbon · invited by Hugo Ferrinho Lopes</p>
+  </div></div>
+  <div class="entry"><div class="year meta">Apr 2025</div><div>
+    <h3>Social Movements and Collective Action</h3>
+    <p class="venue">Political Sociology · BA in Political Science and International Relations · NOVA University of Lisbon · invited by João Gaio e Silva</p>
+  </div></div>
+  <div class="entry"><div class="year meta">Apr 2021</div><div>
+    <h3>International Institutions and Organizations</h3>
+    <p class="venue">International Organizations · BA in Political Science and International Relations · NOVA University of Lisbon · invited by Bruno Rocha</p>
+  </div></div>
+</section>

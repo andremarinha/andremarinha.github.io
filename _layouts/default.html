@@ -23,7 +23,7 @@
         
 
         <div class="sidebar-profile-pic">
-          <img src="{{ 'images/IMG_2235.jpeg' | relative_url }}" alt="André Marinha" />
+          <img src="{{ 'images/profile.jpg' | relative_url }}" alt="André Marinha" />
         </div>
 
         <p></p>
@@ -64,6 +64,7 @@
     </div>
     <script src="{{ "/assets/js/scale.fix.js" | relative_url }}"></script>
     <script>
+
       (() => {
         const panel = document.getElementById('main-content');
         if (!panel || !window.fetch || !window.history.pushState || !window.AbortController) return;
@@ -116,6 +117,12 @@
             if (controller.signal.aborted) return;
             if (push) history.pushState(null, '', url.href);
             panel.replaceChildren(...Array.from(next.childNodes));
+            // Scripts inserted this way do not run on their own: run each page script again.
+            panel.querySelectorAll('script').forEach(old => {
+              const s = document.createElement('script');
+              s.text = old.text;
+              old.replaceWith(s);
+            });
             document.title = doc.title;
             const canonical = document.querySelector('link[rel="canonical"]');
             const nextCanonical = doc.querySelector('link[rel="canonical"]');

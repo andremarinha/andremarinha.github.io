@@ -1,3 +1,7 @@
 theme: jekyll-theme-minimal
 title: André Marinha
 markdown: kramdown
+exclude:
+  - _backup-original
+  - README.md
+  - "*.Rproj"
