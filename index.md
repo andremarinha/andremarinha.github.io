@@ -4,9 +4,9 @@ title: André Marinha
 ---
 
 <section class="about">
-  <!-- Short statement: draft, to be rewritten by André -->
+  <!-- Short statement -->
   <div class="meta welcome">Welcome!</div>
-  <p class="statement">I study how social inequalities become political. My work asks <a class="ref" href="#politics">what people have in mind when they think about politics</a>, and <a class="ref" href="#conflict">when divisions of class, place and culture turn into lines of political conflict</a>. I combine survey data with interviews and drawings, mostly in Portugal and Southern Europe, and I also study how members of parliament in Africa represent their constituencies.</p>
+  <p class="statement">I study how social inequalities shape political divides. Focusing on Southern Europe, and through mixed-methods designs that combine survey and geospatial analysis with ethnographic and visual methods, my research asks <a class="ref" href="#politics">what people have in mind when they think about politics</a>, and <a class="ref" href="#conflict">when divisions of class, place and culture turn into lines of political conflict</a>. Alongside this, I study how members of parliament in Africa represent their constituencies.</p>
 </section>
 
 <section class="now">
