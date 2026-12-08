@@ -22,7 +22,7 @@ title: Research
   <div class="entry" id="w-populism" data-row="Populism" data-year="2024" data-kind="pub"><div class="year meta">2024</div><div>
     <h3>Calling a Spade a Spade: The Concept of Populism in the Portuguese Press</h3>
     <p class="venue">Gaio e Silva and Marinha · Análise Social 59(251)</p>
-    <div class="chips"><a href="https://revistas.rcaap.pt/analisesocial/article/view/35619">Article</a></div>
+    <div class="chips"><a href="https://revistas.rcaap.pt/analisesocial/article/view/35619">Article</a><a href="https://www.jstor.org/stable/27361577">JSTOR</a></div>
   </div></div>
   <h3 class="sub meta">Book chapters</h3>
   <div class="entry" id="w-youth" data-row="Representation in Africa" data-year="2026" data-kind="pub"><div class="year meta">2026</div><div>
