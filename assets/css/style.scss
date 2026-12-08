@@ -391,7 +391,7 @@ details:not([open]) {
 }
 
 /* Opening statement and figure */
-.about { margin: 0 0 34px; }
+.about { margin: 0 0 28px; }  /* space between the welcome text and the maps */
 .about h2 { line-height: 1.1; margin-bottom: 12px; }  /* top aligned with the name and the menu */
 .intro h2 { margin: 0 0 10px; }
 .intro h2 em { font-weight: 300; }
