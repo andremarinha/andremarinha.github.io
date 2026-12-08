@@ -32,12 +32,10 @@ title: André Marinha
 <section>
   <h2>Research Themes</h2>
   <ul class="index-list">
-    <li><div><b>Social cleavages</b><span>When and how structural divisions become politically meaningful</span></div></li>
+    <li><div><b>Social and Political Cleavages</b><span>When and how structural divisions become politically meaningful</span></div></li>
     <li><div><b>Inequality, culture and politics</b><span>Symbolic boundaries and political activation</span></div></li>
-    <li><div><b>Political behaviour</b><span>Attitudes, preferences and voting in Southern Europe</span></div></li>
-    <li><div><b>Populism</b><span>The concept of populism in the Portuguese press</span></div></li>
-    <li><div><b>Political representation</b><span>Constituency service and MPs in Sub-Saharan Africa</span></div></li>
-    <li><div><b>Youth representation</b><span>Young people in parliament, South Africa</span></div></li>
+    <li><div><b>Political Behaviour</b><span>Attitudes, preferences and voting in Southern Europe</span></div></li>
+    <li><div><b>Social Movements</b><span></span></div></li>
   </ul>
 </section>
 
